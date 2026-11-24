@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import "./App.css";
 
 const NAV_LINKS = ["About", "Projects", "Skills", "Contact"];
 
@@ -15,7 +16,7 @@ const PROJECTS = [
     color: "#a78bfa",
     icon: "🛒",
     screenshot: "/food_app/thumbnail_food_app.png",
-    sampleImages: ["/food_app/1.png","/food_app/2.png","/food_app/3.png","/food_app/4.png","/food_app/5.png"]
+    sampleImages: ["/food_app/1.png", "/food_app/2.png", "/food_app/3.png", "/food_app/4.png", "/food_app/5.png", "/food_app/6.png", "/food_app/7.png"]
   },
   {
     id: 2,
@@ -47,17 +48,17 @@ const PROJECTS = [
   },
   {
     id: 4,
-    title: "Bike Rides Tracker",
+    title: "Kyecas: Bike Tracker App",
     period: "Feb 2026",
     type: "Mobile App",
-    tags: ["Flutter", "Hive", "OpenStreetMap"],
+    tags: ["Flutter", "Hive", "Google Maps"],
     description:
-      "A bike tracking app with GPS ride recording, live stats, ride history, route replay maps, offline map caching, background tracking notifications, and customizable themes. Built with Flutter, Hive, Provider, Geolocator, and OpenStreetMap.",
+      "A bike tracking app with GPS ride recording, live stats, ride history, route replay maps, offline map caching, background tracking notifications, and customizable themes. Built with Flutter, Hive, Provider, Geolocator, and Google Maps.",
     github: "https://github.com/KyecasEntertainment/bike_tracker.git",
-    color: "#f472b6",
+    color: "#B6FF3B",
     icon: "🚲",
     screenshot: "/bike_tracking/thumbnail_bike_tracker.png",
-    sampleImages: ["/bike_tracking/1.jpg", "/bike_tracking/2.jpg", "/bike_tracking/3.jpg", "/bike_tracking/4.jpg"],
+    sampleImages: ["/bike_tracking/1.png", "/bike_tracking/2.png", "/bike_tracking/3.png", "/bike_tracking/4.png", "/bike_tracking/5.png", "/bike_tracking/6.png", "/bike_tracking/7.png", "/bike_tracking/8.png"],
   },
   {
     id: 5,
@@ -264,11 +265,109 @@ function AboutSection({ isMobile }) {
   );
 }
 
+function ProjectGalleryModal({ project, selectedImage, onSelectImage, onClose }) {
+  const images = project.sampleImages;
+  const closeButtonRef = useRef(null);
+  const showPrevious = () => onSelectImage((selectedImage - 1 + images.length) % images.length);
+  const showNext = () => onSelectImage((selectedImage + 1) % images.length);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowLeft") onSelectImage((selectedImage - 1 + images.length) % images.length);
+      if (event.key === "ArrowRight") onSelectImage((selectedImage + 1) % images.length);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [images.length, onClose, onSelectImage, selectedImage]);
+
+  return (
+    <div className="project-gallery-backdrop" role="presentation" onClick={onClose}>
+      <div
+        className="project-gallery-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-gallery-title"
+        onClick={(event) => event.stopPropagation()}
+        style={{ "--project-accent": project.color }}
+      >
+        <div className="project-gallery-header">
+          <div>
+            <p className="project-gallery-eyebrow">Project showcase / {project.type}</p>
+            <h3 id="project-gallery-title">{project.title}</h3>
+          </div>
+          <button ref={closeButtonRef} className="project-gallery-close" type="button" onClick={onClose} aria-label="Close project view">×</button>
+        </div>
+
+        <div className="project-gallery-layout">
+          <div className="project-gallery-overview">
+            <div className="project-gallery-cover">
+              <img src={project.screenshot} alt={`${project.title} cover`} />
+            </div>
+            <div className="project-gallery-copy">
+              <span className="project-gallery-label">Overview</span>
+              <p>{project.description}</p>
+              <div className="project-gallery-tags">
+                {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+              )}
+            </div>
+          </div>
+
+          <div className="project-gallery-screens">
+            <div className="project-gallery-screens-header">
+              <div>
+                <span className="project-gallery-label">App screens</span>
+                <p>{String(selectedImage + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}</p>
+              </div>
+              <div className="project-gallery-controls">
+                <button type="button" onClick={showPrevious} aria-label="Previous screen">←</button>
+                <button type="button" onClick={showNext} aria-label="Next screen">→</button>
+              </div>
+            </div>
+            <div className="project-gallery-featured">
+              <img src={images[selectedImage]} alt={`${project.title} screen ${selectedImage + 1} of ${images.length}`} />
+            </div>
+            <div className="project-gallery-filmstrip" aria-label="Choose an app screen">
+              {images.map((image, index) => (
+                <button
+                  key={image}
+                  type="button"
+                  className={index === selectedImage ? "is-active" : ""}
+                  onClick={() => onSelectImage(index)}
+                  aria-label={`Show screen ${index + 1} of ${images.length}`}
+                  aria-pressed={index === selectedImage}
+                >
+                  <img src={image} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ProjectsSection({ isMobile }) {
   const [hovered, setHovered] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedImage, setSelectedImage] = useState(0);
-  const activeImage = selectedProject?.sampleImages?.[selectedImage];
 
   const openProjectGallery = (project) => {
     if (!project.sampleImages?.length) return;
@@ -280,17 +379,6 @@ function ProjectsSection({ isMobile }) {
     setSelectedProject(null);
     setSelectedImage(0);
   };
-
-  useEffect(() => {
-    if (!selectedProject) return undefined;
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") closeProjectGallery();
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedProject]);
 
   return (
     <section id="projects" style={{ padding: "6rem clamp(1.5rem,5vw,4rem)", background: "#060a14", scrollMarginTop: isMobile ? 96 : 72 }}>
@@ -330,7 +418,7 @@ function ProjectsSection({ isMobile }) {
                 <img
                   src={project.screenshot}
                   alt={`${project.title} screenshot`}
-                  style={{ width: "100%", height: 180, objectFit: "cover", display: "block" }}
+                  style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "contain", display: "block", background: "#020617" }}
                 />
                 <div style={{
                   position: "absolute", top: 10, right: 10,
@@ -387,87 +475,13 @@ function ProjectsSection({ isMobile }) {
             </div>
           ))}
         </div>
-        {selectedProject && activeImage && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${selectedProject.title} sample images`}
-            onClick={closeProjectGallery}
-            style={{
-              position: "fixed", inset: 0, zIndex: 200,
-              background: "rgba(3,7,18,0.88)", backdropFilter: "blur(10px)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              padding: "clamp(1rem,4vw,2rem)",
-            }}
-          >
-            <div
-              onClick={(event) => event.stopPropagation()}
-              style={{
-                width: "min(980px, 100%)", maxHeight: "92vh",
-                display: "grid", gridTemplateColumns: "minmax(0, 1fr)",
-                gap: "1rem",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem" }}>
-                <div>
-                  <p style={{ margin: "0 0 4px", fontFamily: "'JetBrains Mono', monospace", color: selectedProject.color, fontSize: 12, textTransform: "uppercase", letterSpacing: 1 }}>
-                    Project Samples
-                  </p>
-                  <h3 style={{ margin: 0, fontFamily: "'Inter', sans-serif", color: "#f8fafc", fontSize: "clamp(1.2rem,3vw,1.8rem)", fontWeight: 700 }}>
-                    {selectedProject.title}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={closeProjectGallery}
-                  aria-label="Close gallery"
-                  style={{
-                    width: 42, height: 42, borderRadius: 8,
-                    border: "1px solid rgba(255,255,255,0.14)",
-                    background: "rgba(15,23,42,0.9)", color: "#e2e8f0",
-                    cursor: "pointer", fontSize: 24, lineHeight: 1,
-                  }}
-                >
-                  ×
-                </button>
-              </div>
-              <div style={{
-                background: "#020617", border: "1px solid rgba(255,255,255,0.1)",
-                borderRadius: 12, overflow: "hidden",
-              }}>
-                <img
-                  src={activeImage}
-                  alt={`${selectedProject.title} sample ${selectedImage + 1}`}
-                  style={{
-                    width: "100%", maxHeight: "65vh",
-                    objectFit: "contain", display: "block",
-                    background: "#020617",
-                  }}
-                />
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(90px, 1fr))", gap: "0.75rem" }}>
-                {selectedProject.sampleImages.map((image, index) => (
-                  <button
-                    key={image}
-                    type="button"
-                    onClick={() => setSelectedImage(index)}
-                    style={{
-                      padding: 0, borderRadius: 8, overflow: "hidden",
-                      border: index === selectedImage ? `2px solid ${selectedProject.color}` : "1px solid rgba(255,255,255,0.12)",
-                      background: "#0f172a", cursor: "pointer",
-                      aspectRatio: "16 / 10",
-                    }}
-                  >
-                    <img
-                      src={image}
-                      alt={`${selectedProject.title} thumbnail ${index + 1}`}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
+        {selectedProject && (
+          <ProjectGalleryModal
+            project={selectedProject}
+            selectedImage={selectedImage}
+            onSelectImage={setSelectedImage}
+            onClose={closeProjectGallery}
+          />
         )}
       </div>
     </section>
