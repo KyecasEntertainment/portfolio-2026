@@ -6,31 +6,31 @@ const NAV_LINKS = ["About", "Projects", "Skills", "Contact", "Resume"];
 const PROJECTS = [
   {
     id: 1,
-    title: "Simple Static E-Commerce App",
-    period: "Oct 2025",
+    title: "Kyecas: Food Delivery App",
+    period: "Nov 2026",
     type: "Mobile App",
-    tags: ["Flutter", "Dart", "State Management"],
+    tags: ["Flutter", "Dart", "State Management", "Supabase", "Google Maps", "Authentication", "Backend Integration"],
     description:
-      "A full-featured Flutter-based food ordering mobile app simulating a food marketplace — browse items, manage a cart, and place orders using in-memory state and built-in navigation.",
+      "A Flutter-based food delivery app featuring meal discovery, search, cart management, address selection, checkout, order tracking, electronic receipts, and customer ratings through a polished mobile experience.",
     github: "https://github.com/KyecasEntertainment/food_app.git",
-    color: "#a78bfa",
+    color: "#ff6b35",
     icon: "🛒",
     screenshot: "/food_app/thumbnail_food_app.png",
-    sampleImages: ["/food_app/1.png", "/food_app/2.png", "/food_app/3.png", "/food_app/4.png", "/food_app/5.png", "/food_app/6.png", "/food_app/7.png"]
+    sampleImages: ["/food_app/1.png", "/food_app/2.png", "/food_app/3.png", "/food_app/4.png", "/food_app/5.png", "/food_app/6.png", "/food_app/7.png", "/food_app/8.png"]
   },
   {
     id: 2,
-    title: "Mobile Inventory System (Applied to 3 different stores)",
-    period: "May 2025 – Present",
+    title: "Kyecas: Bike Tracker App",
+    period: "Nov 2026",
     type: "Mobile App",
-    tags: ["Flutter", "Hive", "Android", "iOS"],
+    tags: ["Flutter", "Hive", "Google Maps"],
     description:
-      "A mobile inventory management app to create categories, add stock batches, track daily sales/returns/discards, and log all actions. Data stored locally via Hive for offline-first use or Firebase for cloud storage purposes",
-    github: "https://github.com/ZhyKazer/jk_inventory_system",
-    color: "#34d399",
-    icon: "📦",
-    screenshot: "/B&M/thumbnail_mobile_inv.png",
-    sampleImages: ["/B&M/1.jpg", "/B&M/2.jpg", "/B&M/3.jpg", "/B&M/4.jpg", "/B&M/6.jpg"],
+      "A bike tracking app with GPS ride recording, live stats, ride history, route replay maps, offline map caching, background tracking notifications, and customizable themes. Built with Flutter, Hive, Provider, Geolocator, and Google Maps.",
+    github: "https://github.com/KyecasEntertainment/bike_tracker.git",
+    color: "#B6FF3B",
+    icon: "🚲",
+    screenshot: "/bike_tracking/thumbnail_bike_tracker.png",
+    sampleImages: ["/bike_tracking/1.png", "/bike_tracking/2.png", "/bike_tracking/3.png", "/bike_tracking/4.png", "/bike_tracking/5.png", "/bike_tracking/6.png", "/bike_tracking/7.png", "/bike_tracking/8.png"],
   },
   {
     id: 3,
@@ -44,21 +44,21 @@ const PROJECTS = [
     color: "#f472b6",
     icon: "🎁",
     screenshot: "/reward_token/thumbnail_reward_token.png",
-    sampleImages:["/reward_token/1.jpg","/reward_token/2.jpg","/reward_token/3.jpg","/reward_token/4.jpg","/reward_token/5.jpg",]
+    sampleImages: ["/reward_token/1.jpg", "/reward_token/2.jpg", "/reward_token/3.jpg", "/reward_token/4.jpg", "/reward_token/5.jpg",]
   },
   {
     id: 4,
-    title: "Kyecas: Bike Tracker App",
-    period: "Feb 2026",
+    title: "Mobile Inventory System (Applied to 3 different stores)",
+    period: "May 2025 – Present",
     type: "Mobile App",
-    tags: ["Flutter", "Hive", "Google Maps"],
+    tags: ["Flutter", "Hive", "Android", "iOS"],
     description:
-      "A bike tracking app with GPS ride recording, live stats, ride history, route replay maps, offline map caching, background tracking notifications, and customizable themes. Built with Flutter, Hive, Provider, Geolocator, and Google Maps.",
-    github: "https://github.com/KyecasEntertainment/bike_tracker.git",
-    color: "#B6FF3B",
-    icon: "🚲",
-    screenshot: "/bike_tracking/thumbnail_bike_tracker.png",
-    sampleImages: ["/bike_tracking/1.png", "/bike_tracking/2.png", "/bike_tracking/3.png", "/bike_tracking/4.png", "/bike_tracking/5.png", "/bike_tracking/6.png", "/bike_tracking/7.png", "/bike_tracking/8.png"],
+      "A mobile inventory management app to create categories, add stock batches, track daily sales/returns/discards, and log all actions. Data stored locally via Hive for offline-first use or Firebase for cloud storage purposes",
+    github: "https://github.com/ZhyKazer/jk_inventory_system",
+    color: "#34d399",
+    icon: "📦",
+    screenshot: "/B&M/thumbnail_mobile_inv.png",
+    sampleImages: ["/B&M/1.jpg", "/B&M/2.jpg", "/B&M/3.jpg", "/B&M/4.jpg", "/B&M/6.jpg"],
   },
   {
     id: 5,
@@ -72,7 +72,7 @@ const PROJECTS = [
     color: "#22d3ee",
     icon: "🌐",
     screenshot: "/assist_dost/thumbnail_assist.png",
-    sampleImages: ["/assist_dost/1.jpg","/assist_dost/2.png","/assist_dost/3.png",]
+    sampleImages: ["/assist_dost/1.jpg", "/assist_dost/2.png", "/assist_dost/3.png",]
   },
 ];
 
@@ -551,7 +551,7 @@ function ContactSection({ isMobile }) {
             padding: isMobile ? "12px 22px" : "13px 32px", fontSize: 15, fontWeight: 600, textDecoration: "none",
             fontFamily: "'Inter', sans-serif",
           }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" /></svg>
             GitHub
           </a>
         </div>
